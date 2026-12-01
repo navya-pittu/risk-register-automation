@@ -56,3 +56,11 @@ def test_duplicate_ids():
 def test_missing_columns_raise():
     with pytest.raises(ValueError):
         check_columns(pd.DataFrame([{"risk_id": "R-1"}]))
+
+
+def test_treatment_that_leaves_risk_above_appetite():
+    assert "Treatment insufficient" in checks(residual_likelihood=4, residual_impact=3)
+
+
+def test_medium_acceptance_within_appetite_is_fine():
+    assert checks(treatment="Accept", status="Accepted", residual_likelihood=2, residual_impact=3) == set()

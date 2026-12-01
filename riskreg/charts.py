@@ -13,7 +13,7 @@ import pandas as pd  # noqa: E402
 from .scoring import RATING_COLORS, RATING_ORDER, rating  # noqa: E402
 
 LIKELIHOOD_LABELS = ["Rare", "Unlikely", "Possible", "Likely", "Almost\ncertain"]
-IMPACT_LABELS = ["Negligible", "Minor", "Moderate", "Major", "Severe"]
+IMPACT_LABELS = ["Minimal", "Minor", "Moderate", "Major", "Severe"]
 
 
 def _draw_matrix(ax, df: pd.DataFrame, prefix: str, title: str) -> None:
@@ -46,8 +46,8 @@ def _draw_matrix(ax, df: pd.DataFrame, prefix: str, title: str) -> None:
 def heatmaps(df: pd.DataFrame, path: Path) -> Path:
     """Side-by-side inherent vs. residual heat maps."""
     fig, axes = plt.subplots(1, 2, figsize=(13, 6.2))
-    _draw_matrix(axes[0], df, "inherent", "Inherent risk (before treatment)")
-    _draw_matrix(axes[1], df, "residual", "Residual risk (after treatment)")
+    _draw_matrix(axes[0], df, "inherent", "Current risk (before treatment)")
+    _draw_matrix(axes[1], df, "residual", "Target residual risk (after treatment)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=RATING_COLORS[r]) for r in RATING_ORDER]
     fig.legend(handles, RATING_ORDER, loc="lower center", ncol=4, frameon=False, fontsize=9)
     fig.text(0.5, 0.955, "Large number = risks in cell · small numbers = risk IDs",
@@ -66,8 +66,8 @@ def rating_comparison(df: pd.DataFrame, path: Path) -> Path:
     fig, ax = plt.subplots(figsize=(7, 4))
     x = range(len(RATING_ORDER))
     width = 0.38
-    bars1 = ax.bar([i - width / 2 for i in x], inherent, width, label="Inherent", color="#7F8C8D")
-    bars2 = ax.bar([i + width / 2 for i in x], residual, width, label="Residual", color="#2E86C1")
+    bars1 = ax.bar([i - width / 2 for i in x], inherent, width, label="Current", color="#7F8C8D")
+    bars2 = ax.bar([i + width / 2 for i in x], residual, width, label="Target residual", color="#2E86C1")
     for bars in (bars1, bars2):
         ax.bar_label(bars, fontsize=9, padding=2)
     ax.set_xticks(list(x), RATING_ORDER)

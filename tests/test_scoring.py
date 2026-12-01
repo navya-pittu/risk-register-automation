@@ -5,8 +5,8 @@ from riskreg.scoring import add_scores, rating, score, summary
 
 
 @pytest.mark.parametrize("s,expected", [(25, "Critical"), (20, "Critical"), (16, "High"),
-                                        (10, "High"), (9, "Medium"), (5, "Medium"),
-                                        (4, "Low"), (1, "Low")])
+                                        (12, "High"), (10, "Medium"), (6, "Medium"),
+                                        (5, "Low"), (1, "Low")])
 def test_rating_bands(s, expected):
     assert rating(s) == expected
 

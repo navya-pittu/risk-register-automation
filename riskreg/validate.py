@@ -12,6 +12,8 @@ from datetime import date
 
 import pandas as pd
 
+from .scoring import RISK_APPETITE_MAX
+
 REQUIRED_COLUMNS = [
     "risk_id", "title", "category", "inherent_likelihood", "inherent_impact",
     "treatment", "owner", "due_date", "status",
@@ -19,7 +21,7 @@ REQUIRED_COLUMNS = [
 ]
 
 VALID_TREATMENTS = {"Mitigate", "Transfer", "Accept", "Avoid"}
-VALID_STATUSES = {"Open", "In Progress", "Accepted", "Closed"}
+VALID_STATUSES = {"Open", "In progress", "Accepted", "Closed"}
 CLOSED_STATUSES = {"Closed", "Accepted"}
 
 
@@ -87,10 +89,11 @@ def _treatment_checks(rid: str, row: pd.Series) -> list[Issue]:
             residual = int(row["residual_likelihood"]) * int(row["residual_impact"])
         except (TypeError, ValueError):
             return out
-        if residual >= 10:
+        if residual > RISK_APPETITE_MAX:
             out.append(Issue(
                 rid, "Warning", "High risk accepted",
-                f"Residual score {residual} accepted — requires documented executive sign-off",
+                f"Residual score {residual} is above appetite ({RISK_APPETITE_MAX}) "
+                "— requires documented executive sign-off",
             ))
         if status != "Accepted":
             out.append(Issue(rid, "Warning", "Acceptance not recorded",
@@ -123,4 +126,7 @@ def _residual_vs_inherent(rid: str, row: pd.Series) -> list[Issue]:
     if residual > inherent:
         return [Issue(rid, "Error", "Residual above inherent",
                       f"Residual {residual} is higher than inherent {inherent} — check the ratings")]
+    if residual > RISK_APPETITE_MAX and str(row["treatment"]).strip() != "Accept":
+        return [Issue(rid, "Warning", "Treatment insufficient",
+                      f"Planned treatment leaves residual {residual}, above appetite ({RISK_APPETITE_MAX})")]
     return []

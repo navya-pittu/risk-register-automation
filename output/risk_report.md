@@ -2,18 +2,18 @@
 _Generated 2026-12-01 · 19 risks assessed_
 
 ## Executive summary
-- **13 of 19** risks are rated Critical or High before treatment.
+- **13 of 19** risks are rated Critical or High today, outside the risk appetite.
 - After planned treatments, **13** of those drop to Medium or Low.
-- Average risk score falls from **14.4** to **4.9** (out of 25).
-- Data-quality review found **0 error(s)** and **2 warning(s)** that need follow-up.
+- Average risk score falls from **12.7** to **5.3** (out of 25).
+- Data-quality review found **0 error(s)** and **0 warning(s)** that need follow-up.
 
 ## Risk profile
-| Rating | Inherent | Residual |
+| Rating | Current | Target residual |
 |---|---|---|
-| 🔴 Critical | 5 | 0 |
-| 🟠 High | 8 | 0 |
-| 🟡 Medium | 6 | 11 |
-| 🟢 Low | 0 | 8 |
+| 🔴 Critical | 2 | 0 |
+| 🟠 High | 11 | 0 |
+| 🟡 Medium | 6 | 9 |
+| 🟢 Low | 0 | 10 |
 
 ![Inherent vs residual heat maps](heatmap.png)
 
@@ -26,48 +26,45 @@ _Generated 2026-12-01 · 19 risks assessed_
 | Mitigate | 17 |
 | Transfer | 1 |
 
-## Top risks (by inherent score)
-| ID | Risk | Inherent | Residual | Reduction | Owner | Due | Status |
+## Top risks (by current score)
+| ID | Risk | Current | Target | Reduction | Owner | Due | Status |
 |---|---|---|---|---|---|---|---|
-| R-01 | Phishing leads to credential compromise | 🔴 20 | 🟡 6 | 70% | IT Security Manager | 2027-02-28 | In Progress |
-| R-02 | MFA not enforced on remote access VPN | 🔴 20 | 🟡 5 | 75% | Network Engineer | 2027-01-15 | In Progress |
-| R-03 | Ransomware encrypts EHR servers | 🔴 20 | 🟡 8 | 60% | IT Security Manager | 2027-03-31 | Open |
-| R-04 | Backups not tested or immutable | 🔴 20 | 🟢 4 | 80% | Infrastructure Lead | 2027-02-15 | In Progress |
-| R-05 | No centralized security monitoring | 🔴 20 | 🟡 6 | 70% | IT Security Manager | 2027-04-30 | Open |
-| R-06 | Excessive privileged accounts | 🟠 16 | 🟡 6 | 62% | IAM Analyst | 2027-01-31 | In Progress |
-| R-07 | Terminated users not deprovisioned promptly | 🟠 16 | 🟢 4 | 75% | IAM Analyst | 2026-11-15 | In Progress |
-| R-08 | Unpatched internet-facing systems | 🟠 16 | 🟡 6 | 62% | Infrastructure Lead | 2027-01-31 | Open |
-| R-10 | Unencrypted laptops containing PHI | 🟠 16 | 🟢 2 | 88% | Desktop Support Lead | 2026-12-31 | In Progress |
-| R-11 | No tested incident response plan | 🟠 16 | 🟡 6 | 62% | CISO | 2027-02-28 | Open |
+| R-01 | Ransomware outage of clinical and business systems | 🔴 20 | 🟡 8 | 60% | IT Director | 2027-02-12 | Open |
+| R-02 | Microsoft 365 account takeover via credential phishing | 🔴 20 | 🟡 8 | 60% | IT Director | 2027-01-29 | In progress |
+| R-03 | Loss or theft of an unencrypted clinician device | 🟠 16 | 🟢 4 | 75% | IT Operations Manager | 2027-03-31 | In progress |
+| R-05 | Exploitation of unpatched or end-of-life systems | 🟠 16 | 🟡 6 | 62% | IT Operations Manager | 2027-04-30 | Open |
+| R-06 | Delayed detection of a security breach | 🟠 16 | 🟡 6 | 62% | Security Analyst | 2027-03-31 | Open |
+| R-04 | Breach at a business associate holding Northbridge ePHI | 🟠 15 | 🟡 8 | 47% | Procurement Manager (with vCISO) | 2027-05-14 | Open |
+| R-08 | Compromise of privileged administrator accounts | 🟠 15 | 🟡 8 | 47% | IT Director | 2027-03-31 | Open |
+| R-09 | Ineffective incident response and missed breach-notification deadlines | 🟠 15 | 🟡 6 | 60% | vCISO | 2027-02-26 | Open |
+| R-07 | Unauthorized access through orphaned or excessive accounts | 🟠 12 | 🟢 4 | 67% | HR Director (with IT Director) | 2027-04-30 | Open |
+| R-10 | Unrecoverable data or prolonged outage after a system failure | 🟠 12 | 🟢 4 | 67% | IT Director | 2027-05-14 | Open |
 
 ## Items needing attention
-| Risk | Severity | Check | Detail |
-|---|---|---|---|
-| R-07 | Warning | Overdue | Due 2026-11-15 — 16 days overdue |
-| R-19 | Warning | Overdue | Due 2026-10-31 — 31 days overdue |
+No data-quality or governance issues found. ✅
 
 ## Full register
-| ID | Risk | Category | Treatment | Control reference | Inherent | Residual |
-|---|---|---|---|---|---|---|
-| R-01 | Phishing leads to credential compromise | Identity & Access | Mitigate | ISO A.5.17 / 800-53 IA-2(1) | 20 (Critical) | 6 (Medium) |
-| R-02 | MFA not enforced on remote access VPN | Identity & Access | Mitigate | ISO A.8.5 / 800-53 IA-2 | 20 (Critical) | 5 (Medium) |
-| R-03 | Ransomware encrypts EHR servers | Malware | Mitigate | ISO A.8.7 / 800-53 SI-3 | 20 (Critical) | 8 (Medium) |
-| R-04 | Backups not tested or immutable | Resilience | Mitigate | ISO A.8.13 / 800-53 CP-9 | 20 (Critical) | 4 (Low) |
-| R-05 | No centralized security monitoring | Detection | Mitigate | ISO A.8.16 / 800-53 SI-4 | 20 (Critical) | 6 (Medium) |
-| R-06 | Excessive privileged accounts | Identity & Access | Mitigate | ISO A.8.2 / 800-53 AC-6 | 16 (High) | 6 (Medium) |
-| R-07 | Terminated users not deprovisioned promptly | Identity & Access | Mitigate | ISO A.5.18 / 800-53 AC-2 | 16 (High) | 4 (Low) |
-| R-08 | Unpatched internet-facing systems | Vulnerability Mgmt | Mitigate | ISO A.8.8 / 800-53 RA-5 | 16 (High) | 6 (Medium) |
-| R-09 | Third-party billing vendor breach | Third Party | Transfer | ISO A.5.19 / 800-53 SR-6 | 15 (High) | 6 (Medium) |
-| R-10 | Unencrypted laptops containing PHI | Data Protection | Mitigate | ISO A.8.24 / 800-53 SC-28 | 16 (High) | 2 (Low) |
-| R-11 | No tested incident response plan | Response | Mitigate | ISO A.5.24 / 800-53 IR-8 | 16 (High) | 6 (Medium) |
-| R-12 | Flat network allows lateral movement | Network | Mitigate | ISO A.8.22 / 800-53 SC-7 | 16 (High) | 6 (Medium) |
-| R-13 | Medical IoT devices on legacy OS | Network | Mitigate | ISO A.8.20 / 800-53 SC-7 | 15 (High) | 6 (Medium) |
-| R-14 | Incomplete asset inventory | Governance | Mitigate | ISO A.5.9 / 800-53 CM-8 | 9 (Medium) | 4 (Low) |
-| R-15 | Low security awareness among staff | People | Mitigate | ISO A.6.3 / 800-53 AT-2 | 9 (Medium) | 4 (Low) |
-| R-16 | Audit logs not retained for 6 years | Compliance | Mitigate | HIPAA 164.316(b)(2) / 800-53 AU-11 | 9 (Medium) | 2 (Low) |
-| R-17 | Legacy fax server end-of-life | Technology | Accept | ISO A.8.8 / 800-53 SA-22 | 6 (Medium) | 6 (Medium) |
-| R-18 | Physical access to network closets | Physical | Mitigate | ISO A.7.2 / 800-53 PE-3 | 6 (Medium) | 2 (Low) |
-| R-19 | Security policies outdated (>3 years) | Governance | Mitigate | ISO A.5.1 / 800-53 PL-1 | 9 (Medium) | 4 (Low) |
+| ID | Risk | Category | Treatment | NIST CSF 2.0 | ISO 27001 | Current | Target |
+|---|---|---|---|---|---|---|---|
+| R-01 | Ransomware outage of clinical and business systems | Malware / Ransomware | Mitigate | PR.PS, PR.IR, DE.CM, RS.MI, RC.RP | 8.7, 8.13, 8.16, 8.22 | 20 (Critical) | 8 (Medium) |
+| R-02 | Microsoft 365 account takeover via credential phishing | Identity & Access | Mitigate | PR.AA, PR.AT, DE.CM | 5.17, 8.5, 6.3 | 20 (Critical) | 8 (Medium) |
+| R-03 | Loss or theft of an unencrypted clinician device | Data Protection | Mitigate | ID.AM, PR.DS, PR.PS | 8.1, 8.24, 7.9, 6.7 | 16 (High) | 4 (Low) |
+| R-04 | Breach at a business associate holding Northbridge ePHI | Third-Party / Supply Chain | Mitigate | GV.SC | 5.19, 5.20, 5.21, 5.22, 5.23 | 15 (High) | 8 (Medium) |
+| R-05 | Exploitation of unpatched or end-of-life systems | Vulnerability Management | Mitigate | ID.RA, PR.PS | 8.8, 8.9, 8.19, 5.7 | 16 (High) | 6 (Medium) |
+| R-06 | Delayed detection of a security breach | Detection & Monitoring | Mitigate | DE.CM, DE.AE | 8.15, 8.16, 8.17 | 16 (High) | 6 (Medium) |
+| R-07 | Unauthorized access through orphaned or excessive accounts | Identity & Access | Mitigate | PR.AA | 5.15, 5.16, 5.18, 6.5 | 12 (High) | 4 (Low) |
+| R-08 | Compromise of privileged administrator accounts | Identity & Access | Mitigate | PR.AA, DE.CM | 8.2, 8.5, 8.18 | 15 (High) | 8 (Medium) |
+| R-09 | Ineffective incident response and missed breach-notification deadlines | Incident Response | Mitigate | RS.MA, RS.AN, RS.CO, ID.IM | 5.24, 5.25, 5.26, 5.27, 5.28 | 15 (High) | 6 (Medium) |
+| R-10 | Unrecoverable data or prolonged outage after a system failure | Business Continuity / DR | Mitigate | RC.RP, PR.IR | 5.29, 5.30, 8.13, 8.14 | 12 (High) | 4 (Low) |
+| R-11 | Business email compromise and fraudulent payment | Fraud / Social Engineering | Mitigate | PR.AT, PR.DS, GV.PO | 5.14, 6.3 | 12 (High) | 4 (Low) |
+| R-12 | ePHI shared through unapproved apps and personal devices | Data Protection | Mitigate | PR.DS, GV.PO | 5.10, 5.14, 8.12, 5.34 | 12 (High) | 4 (Low) |
+| R-13 | Unmanaged assets missing from inventory | Asset Management | Mitigate | ID.AM | 5.9, 5.12, 8.1 | 9 (Medium) | 4 (Low) |
+| R-14 | Weak security governance and outdated HIPAA risk analysis | Governance & Compliance | Mitigate | GV.RR, GV.RM, GV.OV, GV.PO | 5.2, 5.4, 5.35; Clauses 5.1, 6.1, 9.3 | 12 (High) | 4 (Low) |
+| R-15 | Workforce snooping in patient records | Insider Threat | Mitigate | DE.CM, PR.AA | 8.15, 8.16, 6.4, 6.6 | 9 (Medium) | 4 (Low) |
+| R-16 | Physical access to branch IT equipment and paper records | Physical Security | Mitigate | PR.AA, PR.IR | 7.1, 7.2, 7.7, 7.14 | 6 (Medium) | 2 (Low) |
+| R-17 | Misconfigured AWS data-warehouse storage | Cloud Security | Mitigate | PR.PS, DE.CM | 5.23, 8.9, 8.16 | 8 (Medium) | 4 (Low) |
+| R-18 | Legacy scheduling app cannot support MFA | Identity & Access | Accept | PR.AA, GV.RM | 5.15, 8.5 | 6 (Medium) | 6 (Medium) |
+| R-19 | Cyber-incident costs exceed financial reserves | Financial / Insurance | Transfer | GV.RM, RC.RP | 5.31 | 10 (Medium) | 6 (Medium) |
 
 ---
-_Scoring: likelihood × impact on a 5×5 matrix. Critical 20–25 · High 10–19 · Medium 5–9 · Low 1–4._
+_Scoring: likelihood × impact on a 5×5 matrix. Critical 20–25 · High 12–19 · Medium 6–11 · Low 1–5. Risk appetite: residual score of 11 or lower._

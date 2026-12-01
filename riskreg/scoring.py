@@ -1,7 +1,9 @@
 """Risk scoring for a 5x5 likelihood x impact matrix.
 
-Score = likelihood x impact (1-25). Possible products on a 5x5 grid are
-1,2,3,4,5,6,8,9,10,12,15,16,20,25, so the bands below cover every cell.
+Score = likelihood x impact (1-25). Rating bands and risk appetite follow the
+scoring method in the Northbridge NIST CSF 2.0 assessment:
+Low 1-5 · Medium 6-11 · High 12-19 · Critical 20-25. Residual risk above 11
+exceeds appetite.
 """
 
 from __future__ import annotations
@@ -11,10 +13,13 @@ import pandas as pd
 # (minimum score, rating) — checked from highest to lowest.
 RATING_BANDS: list[tuple[int, str]] = [
     (20, "Critical"),
-    (10, "High"),
-    (5, "Medium"),
+    (12, "High"),
+    (6, "Medium"),
     (1, "Low"),
 ]
+
+# Highest residual score the organization will accept (Medium or below).
+RISK_APPETITE_MAX = 11
 
 RATING_ORDER = ["Critical", "High", "Medium", "Low"]
 
